@@ -19,12 +19,15 @@ public class HelloController {
     static final String FLAG = "<|";
 
     @FXML
+    private Label gameMode;
+    @FXML
     private GridPane field;
-
     @FXML
     private Pane fieldSelectionMenu;
     @FXML
     private Label informationGame;
+    @FXML
+    private Label numbersFlags;
 
     @FXML
     void startNewGame(ActionEvent event) {
@@ -36,6 +39,8 @@ public class HelloController {
         buttons.forEach(button -> button.setDisable(false));
        buttons.clear();
         informationGame.setText("              ИГРА ИДЕТ");
+        getGameMode();
+
     }
 
     @FXML
@@ -88,6 +93,7 @@ public class HelloController {
     @FXML
     void regimeChange(ActionEvent event) {
         flagMode = !flagMode;
+        getGameMode();
     }
 
 
@@ -165,11 +171,11 @@ public class HelloController {
                     button.setStyle("-fx-text-fill: red; -fx-font-size: 13px;");
                 }
             }
-
+            numbersFlags.setText("Количество флагов: " + flagsIndex.size());
         });
 
     }
-    private void settingFlag(int  buttonIndex) {
+    public void settingFlag(int  buttonIndex) {
         buttons.get(buttonIndex).setStyle("-fx-text-fill: red;");
         if(flagsIndex.contains(String.valueOf(buttonIndex))){
             buttons.get(buttonIndex).setText("");
@@ -185,11 +191,19 @@ public class HelloController {
         }
 
     }
-    public void changingArray(String[][] oldArray){
+    public void changingArray(String[][] oldArray) {
         for (String[] row : oldArray) {
             playingField.addAll(Arrays.asList(row));
 
         }
+    }
+        public void getGameMode(){
+            if(flagMode){
+                gameMode.setText("Текущий режим: установка флага");
+            }
+            else {
+                gameMode.setText("Текущий режим: открытие клетки");
+            }
     }
     public void endGame(){
         buttons.forEach(button -> button.setDisable(true));
